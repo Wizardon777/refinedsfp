@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "refinedsfp:block/enrichment_chamber_front_off",
+    "north": "refinedsfp:block/enrichment_chamber_front_off",
+    "south": "refinedsfp:block/machine_back",
+    "east": "refinedsfp:block/machine_right",
+    "west": "refinedsfp:block/machine_left",
+    "up": "refinedsfp:block/machine_top",
+    "down": "refinedsfp:block/machine_bottom"
+  }
+}

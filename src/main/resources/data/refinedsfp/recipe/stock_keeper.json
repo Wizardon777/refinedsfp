@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EAE",
+    "CMC",
+    "ERE"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "A": "refinedsfp:ai_processor",
+    "C": "minecraft:comparator",
+    "M": "refinedstorage:machine_casing",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "refinedsfp:stock_keeper",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sand",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "refinedsfp:silica_sand",
+    "count": 1
+  }
+}

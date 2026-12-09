@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EAE",
+    "ACA",
+    "EAE"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "A": "refinedsfp:ai_processor",
+    "C": "refinedsfp:advanced_autocrafter"
+  },
+  "result": {
+    "id": "refinedsfp:photonic_core",
+    "count": 1
+  }
+}

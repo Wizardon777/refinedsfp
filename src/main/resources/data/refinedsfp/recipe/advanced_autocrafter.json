@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "APA",
+    "PMP",
+    "APA"
+  ],
+  "key": {
+    "A": "refinedstorage:autocrafter",
+    "P": "refinedsfp:ai_processor",
+    "M": "refinedstorage:machine_casing"
+  },
+  "result": {
+    "id": "refinedsfp:advanced_autocrafter",
+    "count": 1
+  }
+}

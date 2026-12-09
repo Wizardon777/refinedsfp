@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "refinedsfp:block/quartz_enriched_glass_formed"
+  },
+  "render_type": "minecraft:translucent"
+}

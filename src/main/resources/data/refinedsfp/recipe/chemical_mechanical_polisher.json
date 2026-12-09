@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ESE",
+    "BMG",
+    "ERE"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "S": "refinedsfp:diamond_saw",
+    "B": "minecraft:bucket",
+    "M": "refinedstorage:machine_casing",
+    "G": "minecraft:grindstone",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "refinedsfp:chemical_mechanical_polisher",
+    "count": 1
+  }
+}

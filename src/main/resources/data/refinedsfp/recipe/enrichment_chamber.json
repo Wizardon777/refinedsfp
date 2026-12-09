@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IQI",
+    "RGR",
+    "IPI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "Q": "minecraft:quartz",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass",
+    "P": "minecraft:piston"
+  },
+  "result": {
+    "id": "refinedsfp:enrichment_chamber",
+    "count": 1
+  }
+}

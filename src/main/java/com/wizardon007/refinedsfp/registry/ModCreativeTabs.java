@@ -1,0 +1,47 @@
+package com.wizardon007.refinedsfp.registry;
+
+import com.wizardon007.refinedsfp.RefinedSemiconductorFabricationPlant;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ModCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+        DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RefinedSemiconductorFabricationPlant.MODID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> REFINED_SFP_TAB = CREATIVE_MODE_TABS.register("main",
+        () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.refinedsfp"))
+            .icon(() -> new ItemStack(ModItems.SILICON_WAFER.get()))
+            .displayItems((_, output) -> {
+                output.accept(ModBlocks.ENRICHMENT_CHAMBER.get());
+                    output.accept(ModBlocks.PHOTONIC_CORE.get());
+                    output.accept(ModBlocks.MAINFRAME_CASING.get());
+                    output.accept(ModBlocks.QUARTZ_ENRICHED_GLASS.get());
+                    output.accept(ModBlocks.STOCK_KEEPER.get());
+                    output.accept(ModBlocks.ADVANCED_AUTOCRAFTER.get());
+                output.accept(ModBlocks.WATER_IONIZER.get());
+                output.accept(ModBlocks.CHEMICAL_MECHANICAL_POLISHER.get());
+                output.accept(ModBlocks.GATE_AND_JUNCTION_FORMER.get());
+                output.accept(ModBlocks.METALLIZATION_PACKAGER.get());
+
+                output.accept(ModItems.SILICA_SAND.get());
+                output.accept(ModItems.ELECTRONIC_GRADE_SILICON.get());
+                output.accept(ModItems.MONOCRYSTALLINE_CRYSTAL_INGOT.get());
+                output.accept(ModItems.DIAMOND_SAW.get());
+                output.accept(ModItems.SILICON_WAFER.get());
+                output.accept(ModItems.BINNED_WAFER.get());
+                output.accept(ModItems.PROCESSOR_DIE.get());
+                    output.accept(ModItems.AI_PROCESSOR.get());
+                output.accept(ModItems.IONIZED_WATER_BUCKET.get());
+            })
+            .build());
+
+    public static void register(IEventBus eventBus) {
+        CREATIVE_MODE_TABS.register(eventBus);
+    }
+}

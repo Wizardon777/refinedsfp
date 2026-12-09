@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "refinedsfp:block/machine_top",
+    "bottom": "refinedsfp:block/machine_bottom",
+    "front": "refinedsfp:block/stock_keeper_front_off",
+    "side": "refinedsfp:block/machine_left"
+  }
+}

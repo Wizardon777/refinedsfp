@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "refinedsfp:chemical_mechanical_polisher",
+    "refinedsfp:water_ionizer",
+    "refinedsfp:gate_and_junction_former",
+    "refinedsfp:metallization_packager",
+    "refinedsfp:enrichment_chamber"
+  ]
+}

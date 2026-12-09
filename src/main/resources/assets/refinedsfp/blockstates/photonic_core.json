@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "refinedsfp:block/photonic_core"
+    },
+    "formed=true": {
+      "model": "refinedsfp:block/photonic_core_formed"
+    }
+  }
+}

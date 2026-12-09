@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 2.0,
+  "ingredient": "refinedsfp:electronic_grade_silicon",
+  "result": {
+    "id": "refinedsfp:monocrystalline_crystal_ingot"
+  }
+}

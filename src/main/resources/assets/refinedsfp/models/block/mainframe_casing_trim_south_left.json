@@ -1,0 +1,33 @@
+{
+  "textures": {
+    "trim": "refinedsfp:block/mainframe_casing_trim",
+    "particle": "refinedsfp:block/mainframe_casing_formed"
+  },
+  "elements": [
+    {
+      "from": [
+        -0.002,
+        -0.002,
+        -0.002
+      ],
+      "to": [
+        16.002,
+        16.002,
+        16.002
+      ],
+      "faces": {
+        "south": {
+          "texture": "#trim",
+          "cullface": "south",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "rotation": 270
+        }
+      }
+    }
+  ]
+}

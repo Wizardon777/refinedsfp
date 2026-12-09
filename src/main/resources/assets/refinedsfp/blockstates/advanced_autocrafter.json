@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "active=true,facing=up": {
+      "model": "refinedsfp:block/advanced_autocrafter"
+    },
+    "active=false,facing=up": {
+      "model": "refinedsfp:block/advanced_autocrafter_off"
+    },
+    "active=true,facing=down": {
+      "model": "refinedsfp:block/advanced_autocrafter",
+      "x": 180
+    },
+    "active=false,facing=down": {
+      "model": "refinedsfp:block/advanced_autocrafter_off",
+      "x": 180
+    },
+    "active=true,facing=north": {
+      "model": "refinedsfp:block/advanced_autocrafter",
+      "x": 90
+    },
+    "active=false,facing=north": {
+      "model": "refinedsfp:block/advanced_autocrafter_off",
+      "x": 90
+    },
+    "active=true,facing=south": {
+      "model": "refinedsfp:block/advanced_autocrafter",
+      "x": 90,
+      "y": 180
+    },
+    "active=false,facing=south": {
+      "model": "refinedsfp:block/advanced_autocrafter_off",
+      "x": 90,
+      "y": 180
+    },
+    "active=true,facing=east": {
+      "model": "refinedsfp:block/advanced_autocrafter",
+      "x": 90,
+      "y": 90
+    },
+    "active=false,facing=east": {
+      "model": "refinedsfp:block/advanced_autocrafter_off",
+      "x": 90,
+      "y": 90
+    },
+    "active=true,facing=west": {
+      "model": "refinedsfp:block/advanced_autocrafter",
+      "x": 90,
+      "y": 270
+    },
+    "active=false,facing=west": {
+      "model": "refinedsfp:block/advanced_autocrafter_off",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

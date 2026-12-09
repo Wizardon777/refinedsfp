@@ -1,0 +1,33 @@
+{
+  "textures": {
+    "trim": "refinedsfp:block/quartz_enriched_glass_trim",
+    "particle": "refinedsfp:block/quartz_enriched_glass_formed"
+  },
+  "render_type": "minecraft:translucent",
+  "elements": [
+    {
+      "from": [
+        -0.002,
+        -0.002,
+        -0.002
+      ],
+      "to": [
+        16.002,
+        16.002,
+        16.002
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "cullface": "north",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

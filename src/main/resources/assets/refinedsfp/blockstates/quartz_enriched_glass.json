@@ -1,0 +1,236 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "formed": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass"
+      }
+    },
+    {
+      "when": {
+        "formed": "true"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_formed"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_north_top"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_north_right"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_north_bottom"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_north_left"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_south_top"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_south_right"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_south_bottom"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_south_left"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_west_top"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_west_right"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_west_bottom"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_west_left"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_east_top"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_east_right"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_east_bottom"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_east_left"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_up_top"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_up_right"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_up_bottom"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_up_left"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_down_top"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_down_right"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_down_bottom"
+      }
+    },
+    {
+      "when": {
+        "formed": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "refinedsfp:block/quartz_enriched_glass_trim_down_left"
+      }
+    }
+  ]
+}

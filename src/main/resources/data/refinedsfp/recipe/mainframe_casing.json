@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NEN",
+    "EME",
+    "NEN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "E": "refinedstorage:quartz_enriched_iron",
+    "M": "refinedstorage:machine_casing"
+  },
+  "result": {
+    "id": "refinedsfp:mainframe_casing",
+    "count": 1
+  }
+}

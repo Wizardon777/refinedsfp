@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EPE",
+    "CMC",
+    "ERE"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "P": "minecraft:piston",
+    "C": "refinedstorage:quartz_enriched_copper",
+    "M": "refinedstorage:machine_casing",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "refinedsfp:metallization_packager",
+    "count": 1
+  }
+}
