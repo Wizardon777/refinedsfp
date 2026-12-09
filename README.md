@@ -1,25 +1,33 @@
+# Refined Semiconductor Fabrication Plant
 
-Installation information
-=======
+A semiconductor fabrication and high-throughput autocrafting addon for **Refined Storage** (Minecraft 26.1.2 / NeoForge).
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Features
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+### 1. Semiconductor Fabrication Pipeline
+Five FE-powered processing machines with configurable I/O sides, redstone control, upgrade slots, and full **JEI** recipe support:
+* **Enrichment Chamber** — Purifies Quartz with Iron, Copper, or Glass into enriched alloys and **Quartz Enriched Glass**.
+* **Water Ionizer** — Distills Water into **Deionized Water** for wafer slicing and polishing.
+* **Chemical-Mechanical Polisher (CMP)** — Slices Monocrystalline Ingots into **Silicon Wafers** and dices Binned Wafers into **Processor Dies**.
+* **Gate & Junction Former** — Etches copper logic gates and junctions onto Silicon Wafers to produce **Binned Wafers**.
+* **Metallization & Packager** — Bonds dies into Refined Storage processors and upgrades Advanced Processors into **AI Processors**.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+### 2. Advanced Autocrafter
+* **Expandable Pattern Capacity (9–45 Slots)**: Starts with 9 pattern slots and expands by **+9 slots per AI Processor** (up to 4).
+* **High-Speed Processing (2×–5×)**: Operates at **2× base speed** and accepts up to **3 Speed Upgrades**.
+* **Per-Ingredient Input Side Routing (`X | D | U | N | S | W | E`)**: Configure target machine insertion faces per processing ingredient directly inside the Pattern Grid's amount dialog, complete with slot corner badges and pattern item tooltips.
+* **Full Autocrafter Controls**: Includes **Locking Mode** (all 6 modes), **Priority**, **Autocrafter Manager Visibility**, and **Import Mode**.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+### 3. AI Mainframe Multiblock (3×3×3 to 9×9×9)
+* Construct a hollow cuboid shell out of **Mainframe Casing** and **Quartz Enriched Glass**, filled with **Photonic Cores**.
+* **Scalable Capacity**: Each Photonic Core adds **81 autocrafting pattern slots** (from **81 slots** in a 3×3×3 up to **27,783 slots** in a 9×9×9) at **32 items/tick**.
+* **In-Game JEI Guide**: Press `U` on any Mainframe component in JEI for an interactive 3D multiblock preview.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+### 4. Stock Keeper & Quality of Life
+* **Stock Keeper**: Automatically maintains target stock levels for up to **18 items or fluids**, with JEI drag-and-drop and live missing-ingredient diagnostics.
+* **AE2-Style Math Expression Calculator**: Evaluate `+`, `-`, `*`, `/`, `( )`, `k`, `m`, and `s` (stacks) directly in Refined Storage amount dialogs and Stock Keeper fields.
+* **Refined Storage Shift Tooltips**: Native `<Press SHIFT for help>` tooltips on all blocks and items.
+
+## Dependencies
+* **Required**: Refined Storage (3.2.1+)
+* **Recommended**: Just Enough Items (JEI), Jade
