@@ -43,6 +43,32 @@ public class ModCreativeTabs {
                 output.accept(ModItems.IONIZED_WATER_BUCKET.get());
                 output.accept(ModItems.QUANTUM_ENTANGLEMENT_CARD.get());
                 output.accept(ModItems.QUANTUM_RANGE_UPGRADE.get());
+                output.accept(ModItems.STORAGE_PART_128K.get());
+                output.accept(ModItems.STORAGE_PART_256K.get());
+                output.accept(ModItems.STORAGE_PART_512K.get());
+                output.accept(ModItems.STORAGE_PART_1M.get());
+                output.accept(ModItems.STORAGE_DISK_128K.get());
+                output.accept(ModItems.STORAGE_DISK_256K.get());
+                output.accept(ModItems.STORAGE_DISK_512K.get());
+                output.accept(ModItems.STORAGE_DISK_1M.get());
+                output.accept(ModItems.FLUID_STORAGE_PART_8192B.get());
+                output.accept(ModItems.FLUID_STORAGE_PART_16384B.get());
+                output.accept(ModItems.FLUID_STORAGE_PART_32768B.get());
+                output.accept(ModItems.FLUID_STORAGE_PART_65536B.get());
+                output.accept(ModItems.FLUID_STORAGE_DISK_8192B.get());
+                output.accept(ModItems.FLUID_STORAGE_DISK_16384B.get());
+                output.accept(ModItems.FLUID_STORAGE_DISK_32768B.get());
+                output.accept(ModItems.FLUID_STORAGE_DISK_65536B.get());
+                output.accept(ModBlocks.STORAGE_BLOCK_128K.get());
+                output.accept(ModBlocks.STORAGE_BLOCK_256K.get());
+                output.accept(ModBlocks.STORAGE_BLOCK_512K.get());
+                output.accept(ModBlocks.STORAGE_BLOCK_1M.get());
+                output.accept(ModBlocks.FLUID_STORAGE_BLOCK_8192B.get());
+                output.accept(ModBlocks.FLUID_STORAGE_BLOCK_16384B.get());
+                output.accept(ModBlocks.FLUID_STORAGE_BLOCK_32768B.get());
+                output.accept(ModBlocks.FLUID_STORAGE_BLOCK_65536B.get());
+                output.accept(ModBlocks.HIGH_SPEED_IMPORTER.get());
+                output.accept(ModBlocks.HIGH_SPEED_EXPORTER.get());
             })
             .build());
 

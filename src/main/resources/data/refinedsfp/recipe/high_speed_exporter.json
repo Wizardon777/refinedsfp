@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QAQ",
+    "PIP",
+    "QSQ"
+  ],
+  "key": {
+    "Q": "refinedstorage:quartz_enriched_iron",
+    "A": "refinedsfp:ai_processor",
+    "P": "refinedstorage:advanced_processor",
+    "I": "refinedstorage:exporter",
+    "S": "refinedstorage:speed_upgrade"
+  },
+  "result": {
+    "id": "refinedsfp:high_speed_exporter",
+    "count": 1
+  }
+}

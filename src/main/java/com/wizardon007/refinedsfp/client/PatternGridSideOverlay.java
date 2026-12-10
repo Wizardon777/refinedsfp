@@ -53,6 +53,30 @@ public class PatternGridSideOverlay {
     private static int mainframeUsed = 0;
     private static int mainframeTotal = 0;
 
+    @SuppressWarnings("unchecked")
+    public static void addCraftables(List<PlatformResourceKey> keys) {
+        if (keys == null || keys.isEmpty()) return;
+        var player = Minecraft.getInstance().player;
+        if (player == null) return;
+        if (player.containerMenu instanceof com.refinedmods.refinedstorage.common.grid.AbstractGridContainerMenu gridMenu) {
+            var repo = gridMenu.getRepository();
+            try {
+                Field f = repo.getClass().getDeclaredField("stickyResources");
+                f.setAccessible(true);
+                java.util.Set<com.refinedmods.refinedstorage.api.resource.ResourceKey> sticky =
+                    (java.util.Set<com.refinedmods.refinedstorage.api.resource.ResourceKey>) f.get(repo);
+                try {
+                    sticky.addAll(keys);
+                } catch (UnsupportedOperationException e) {
+                    var mutable = new java.util.HashSet<>(sticky);
+                    mutable.addAll(keys);
+                    f.set(repo, mutable);
+                }
+                repo.sort();
+            } catch (ReflectiveOperationException ignored) {}
+        }
+    }
+
     public static void setMainframeStatus(boolean available, int used, int total) {
         mainframeAvailable = available; mainframeUsed = used; mainframeTotal = total;
     }

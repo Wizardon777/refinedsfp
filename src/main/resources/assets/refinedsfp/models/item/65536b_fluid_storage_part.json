@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "refinedsfp:item/65536b_fluid_storage_part"
+  }
+}

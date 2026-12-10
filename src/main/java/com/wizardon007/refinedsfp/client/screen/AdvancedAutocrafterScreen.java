@@ -88,7 +88,7 @@ public class AdvancedAutocrafterScreen extends AbstractContainerScreen<AdvancedA
         this.extractTransparentBackground(gfx);
         int x = this.leftPos, y = this.topPos;
         drawRoundedPanel(gfx, x, y, imageWidth, imageHeight, 0xFFC6C6C6);
-        drawRoundedPanel(gfx, x + 179, y, 26, 86, 0xFFC6C6C6);
+        drawRoundedPanel(gfx, x + 179, y, 26, 90, 0xFFC6C6C6);
 
         int mx = mouseX - x, my = mouseY - y;
         boolean overX = mx >= -21 && mx < -3;

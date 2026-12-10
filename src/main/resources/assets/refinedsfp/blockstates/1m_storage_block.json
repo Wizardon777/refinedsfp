@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "refinedsfp:block/1m_storage_block"
+    }
+  }
+}

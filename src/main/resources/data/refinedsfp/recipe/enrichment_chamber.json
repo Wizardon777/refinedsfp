@@ -9,7 +9,7 @@
     "I": "minecraft:iron_ingot",
     "Q": "minecraft:quartz",
     "R": "minecraft:redstone",
-    "G": "minecraft:glass",
+    "G": "refinedsfp:quartz_enriched_glass",
     "P": "minecraft:piston"
   },
   "result": {

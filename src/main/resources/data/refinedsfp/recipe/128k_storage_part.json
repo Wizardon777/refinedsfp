@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PEP",
+    "SRS",
+    "PSP"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "P": "refinedstorage:advanced_processor",
+    "R": "#c:dusts/redstone",
+    "S": "refinedstorage:64k_storage_part"
+  },
+  "result": {
+    "id": "refinedsfp:128k_storage_part",
+    "count": 1
+  }
+}

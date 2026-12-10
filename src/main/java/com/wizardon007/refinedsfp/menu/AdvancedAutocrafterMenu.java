@@ -67,7 +67,7 @@ public class AdvancedAutocrafterMenu extends AbstractContainerMenu {
 
         Container speedCont = crafter != null ? crafter.getSpeedUpgradeContainer() : new SimpleContainer(AdvancedAutocrafterBlockEntity.SPEED_SLOTS);
         for (int i = 0; i < AdvancedAutocrafterBlockEntity.SPEED_SLOTS; i++) {
-            this.addSlot(new Slot(speedCont, i, 184, 25 + i * 18) {
+            this.addSlot(new Slot(speedCont, i, 184, 29 + i * 18) {
                 @Override public boolean mayPlace(ItemStack stack) {
                     return BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(AdvancedAutocrafterBlockEntity.RS_SPEED_UPGRADE_ID);
                 }

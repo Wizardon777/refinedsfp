@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "refinedsfp:block/32768b_fluid_storage_block"
+    }
+  }
+}

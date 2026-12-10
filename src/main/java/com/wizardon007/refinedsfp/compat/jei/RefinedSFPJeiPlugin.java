@@ -35,8 +35,8 @@ public class RefinedSFPJeiPlugin implements IModPlugin {
             return 0;
         }
     }
-    private static int leftPos(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "leftPos"); }
-    private static int topPos(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "topPos"); }
+    private static int leftPos(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return s.getGuiLeft(); }
+    private static int topPos(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return s.getGuiTop(); }
     private static int imageWidth(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "imageWidth"); }
     private static int imageHeight(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "imageHeight"); }
 
@@ -161,13 +161,29 @@ public class RefinedSFPJeiPlugin implements IModPlugin {
             )
         ));
 
-        // 4. Gate and Junction Former Recipe
+        // 4. Gate and Junction Former Recipes
         registration.addRecipes(GATE_FORMER_TYPE, List.of(
             new MachineJeiRecipe(
                 new ItemStack(ModItems.SILICON_WAFER.get()),
                 new ItemStack(Items.COPPER_INGOT),
                 FluidStack.EMPTY,
                 new ItemStack(ModItems.BINNED_WAFER.get(), 1),
+                FluidStack.EMPTY,
+                160, 50
+            ),
+            new MachineJeiRecipe(
+                rsStack("basic_processor", 1),
+                new ItemStack(Items.GLOWSTONE_DUST),
+                FluidStack.EMPTY,
+                rsStack("construction_core", 1),
+                FluidStack.EMPTY,
+                160, 50
+            ),
+            new MachineJeiRecipe(
+                rsStack("basic_processor", 1),
+                new ItemStack(Items.QUARTZ),
+                FluidStack.EMPTY,
+                rsStack("destruction_core", 1),
                 FluidStack.EMPTY,
                 160, 50
             )
@@ -259,6 +275,24 @@ public class RefinedSFPJeiPlugin implements IModPlugin {
                 return areas;
             }
         });
+        for (Class<? extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>> cls : java.util.List.of(
+            com.wizardon007.refinedsfp.client.screen.HighSpeedImporterScreen.class,
+            com.wizardon007.refinedsfp.client.screen.HighSpeedExporterScreen.class,
+            com.wizardon007.refinedsfp.client.screen.AdvancedAutocrafterScreen.class
+        )) {
+            @SuppressWarnings("unchecked")
+            Class<net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>> screenCls =
+                (Class<net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>>) cls;
+            registration.addGuiContainerHandler(screenCls, new mezz.jei.api.gui.handlers.IGuiContainerHandler<>() {
+                @Override
+                public java.util.List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) {
+                    return java.util.List.of(
+                        new net.minecraft.client.renderer.Rect2i(s.getGuiLeft() - 22, 0, 22, s.getGuiTop() + 92),
+                        new net.minecraft.client.renderer.Rect2i(s.getGuiLeft() + 179, 0, 30, s.getGuiTop() + 92)
+                    );
+                }
+            });
+        }
     }
 
     @Override

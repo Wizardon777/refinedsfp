@@ -53,6 +53,24 @@ public record MainframeExportPacket() implements CustomPacketPayload {
             ItemStack encoded = out.getItem(0);
             if (encoded.isEmpty()) { sp.sendSystemMessage(Component.literal("Insert a Blank Pattern and recipe first.").withStyle(ChatFormatting.YELLOW), true); return; }
             if (ctrl.tryInsertPattern(encoded)) {
+                if (encoded.getItem() instanceof com.refinedmods.refinedstorage.common.api.autocrafting.PatternProviderItem ppi) {
+                    ppi.getPattern(encoded, sp.level()).ifPresent(pat -> {
+                        java.util.List<com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey> outputs =
+                            pat.layout().outputs().stream()
+                                .map(com.refinedmods.refinedstorage.api.resource.ResourceAmount::resource)
+                                .filter(com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey.class::isInstance)
+                                .map(com.refinedmods.refinedstorage.common.api.support.resource.PlatformResourceKey.class::cast)
+                                .toList();
+                        if (!outputs.isEmpty()) {
+                            var syncPkt = new MainframeCraftablesSyncPacket(outputs);
+                            for (ServerPlayer viewer : sp.level().players()) {
+                                if (viewer.containerMenu instanceof com.refinedmods.refinedstorage.common.grid.AbstractGridContainerMenu) {
+                                    PacketDistributor.sendToPlayer(viewer, syncPkt);
+                                }
+                            }
+                        }
+                    });
+                }
                 out.setItem(0, ItemStack.EMPTY); menu.broadcastChanges();
                 sp.sendSystemMessage(Component.literal("Exported to AI Mainframe (" + ctrl.countUsedSlots() + "/" + ctrl.getActiveSlotCount() + ")").withStyle(ChatFormatting.GREEN), true);
                 syncForPlayer(sp, menu);

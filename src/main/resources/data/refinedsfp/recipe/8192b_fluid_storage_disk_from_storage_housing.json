@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "refinedstorage:storage_housing",
+    "refinedsfp:8192b_fluid_storage_part"
+  ],
+  "result": {
+    "id": "refinedsfp:8192b_fluid_storage_disk",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RPR",
+    "EEE"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "G": "refinedsfp:quartz_enriched_glass",
+    "P": "refinedsfp:512k_storage_part",
+    "R": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "refinedsfp:512k_storage_disk",
+    "count": 1
+  }
+}

@@ -8,7 +8,7 @@
   ],
   "key": {
     "E": "refinedstorage:quartz_enriched_iron",
-    "G": "minecraft:glass",
+    "G": "refinedsfp:quartz_enriched_glass",
     "B": "minecraft:bucket",
     "M": "refinedstorage:machine_casing",
     "R": "minecraft:redstone"

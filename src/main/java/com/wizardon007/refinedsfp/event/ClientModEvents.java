@@ -1,10 +1,16 @@
 package com.wizardon007.refinedsfp.event;
 
+import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockContainerMenu;
+import com.refinedmods.refinedstorage.common.storage.storageblock.StorageBlockScreen;
+import com.refinedmods.refinedstorage.common.support.resource.FluidResourceRendering;
+import com.refinedmods.refinedstorage.common.support.resource.ItemResourceRendering;
 import com.wizardon007.refinedsfp.RefinedSemiconductorFabricationPlant;
 import com.wizardon007.refinedsfp.client.screen.MachineScreen;
 import com.wizardon007.refinedsfp.client.screen.MainframeScreen;
 import com.wizardon007.refinedsfp.client.PatternGridSideOverlay;
 import com.wizardon007.refinedsfp.client.screen.AdvancedAutocrafterScreen;
+import com.wizardon007.refinedsfp.client.screen.HighSpeedExporterScreen;
+import com.wizardon007.refinedsfp.client.screen.HighSpeedImporterScreen;
 import com.wizardon007.refinedsfp.client.screen.NetworkPowerMonitorScreen;
 import com.wizardon007.refinedsfp.client.screen.StockKeeperScreen;
 import com.wizardon007.refinedsfp.registry.ModFluids;
@@ -54,6 +60,10 @@ public class ClientModEvents {
         event.register(ModMenus.STOCK_KEEPER_MENU.get(), StockKeeperScreen::new);
         event.register(ModMenus.POWER_MONITOR_MENU.get(), NetworkPowerMonitorScreen::new);
         event.register(ModMenus.ADVANCED_AUTOCRAFTER_MENU.get(), AdvancedAutocrafterScreen::new);
+        event.register(ModMenus.HIGH_SPEED_IMPORTER_MENU.get(), HighSpeedImporterScreen::new);
+        event.register(ModMenus.HIGH_SPEED_EXPORTER_MENU.get(), HighSpeedExporterScreen::new);
+        event.<StorageBlockContainerMenu, StorageBlockScreen>register(ModMenus.ITEM_STORAGE_BLOCK_MENU.get(), (menu, inv, title) -> new StorageBlockScreen(menu, inv, title, ItemResourceRendering.INSTANCE));
+        event.<StorageBlockContainerMenu, StorageBlockScreen>register(ModMenus.FLUID_STORAGE_BLOCK_MENU.get(), (menu, inv, title) -> new StorageBlockScreen(menu, inv, title, new FluidResourceRendering(1000L)));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(PatternGridSideOverlay.class);
     }
 

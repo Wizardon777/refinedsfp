@@ -3,6 +3,7 @@ package com.wizardon007.refinedsfp.registry;
 import com.refinedmods.refinedstorage.api.network.impl.node.SimpleNetworkNode;
 import com.refinedmods.refinedstorage.api.network.node.NetworkNode;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.support.network.AbstractNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.api.support.network.NetworkNodeContainerProvider;
 import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkItemPlayerValidator;
@@ -16,6 +17,8 @@ import com.wizardon007.refinedsfp.RefinedSemiconductorFabricationPlant;
 import com.wizardon007.refinedsfp.blockentity.ChemicalMechanicalPolisherBlockEntity;
 import com.wizardon007.refinedsfp.blockentity.EnrichmentChamberBlockEntity;
 import com.wizardon007.refinedsfp.blockentity.GateAndJunctionFormerBlockEntity;
+import com.wizardon007.refinedsfp.blockentity.HighSpeedExporterBlockEntity;
+import com.wizardon007.refinedsfp.blockentity.HighSpeedImporterBlockEntity;
 import com.wizardon007.refinedsfp.blockentity.MetallizationPackagerBlockEntity;
 import com.wizardon007.refinedsfp.blockentity.MainframePartBlockEntity;
 import com.wizardon007.refinedsfp.blockentity.PhotonicCoreBlockEntity;
@@ -75,6 +78,28 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuantumNetworkBridgeBlockEntity>> QUANTUM_BRIDGE_BE =
         BLOCK_ENTITIES.register("quantum_network_bridge", () -> new BlockEntityType<>(QuantumNetworkBridgeBlockEntity::new, ModBlocks.QUANTUM_NETWORK_BRIDGE.get()));
 
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> STORAGE_BLOCK_128K_BE =
+        BLOCK_ENTITIES.register("128k_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_128K), ModBlocks.STORAGE_BLOCK_128K.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> STORAGE_BLOCK_256K_BE =
+        BLOCK_ENTITIES.register("256k_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_256K), ModBlocks.STORAGE_BLOCK_256K.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> STORAGE_BLOCK_512K_BE =
+        BLOCK_ENTITIES.register("512k_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_512K), ModBlocks.STORAGE_BLOCK_512K.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> STORAGE_BLOCK_1M_BE =
+        BLOCK_ENTITIES.register("1m_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_1M), ModBlocks.STORAGE_BLOCK_1M.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> FLUID_STORAGE_BLOCK_8192B_BE =
+        BLOCK_ENTITIES.register("8192b_fluid_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_8192B), ModBlocks.FLUID_STORAGE_BLOCK_8192B.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> FLUID_STORAGE_BLOCK_16384B_BE =
+        BLOCK_ENTITIES.register("16384b_fluid_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_16384B), ModBlocks.FLUID_STORAGE_BLOCK_16384B.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> FLUID_STORAGE_BLOCK_32768B_BE =
+        BLOCK_ENTITIES.register("32768b_fluid_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_32768B), ModBlocks.FLUID_STORAGE_BLOCK_32768B.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractNetworkNodeContainerBlockEntity<?>>> FLUID_STORAGE_BLOCK_65536B_BE =
+        BLOCK_ENTITIES.register("65536b_fluid_storage_block", () -> new BlockEntityType<>((p, s) -> RefinedStorageApi.INSTANCE.createStorageBlockEntity(p, s, ModBlocks.PROVIDER_65536B), ModBlocks.FLUID_STORAGE_BLOCK_65536B.get()));
+
+        public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HighSpeedImporterBlockEntity>> HIGH_SPEED_IMPORTER_BE =
+        BLOCK_ENTITIES.register("high_speed_importer", () -> new BlockEntityType<>(HighSpeedImporterBlockEntity::new, ModBlocks.HIGH_SPEED_IMPORTER.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HighSpeedExporterBlockEntity>> HIGH_SPEED_EXPORTER_BE =
+        BLOCK_ENTITIES.register("high_speed_exporter", () -> new BlockEntityType<>(HighSpeedExporterBlockEntity::new, ModBlocks.HIGH_SPEED_EXPORTER.get()));
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         var rsNodeCap = RefinedStorageNeoForgeApi.INSTANCE.getNetworkNodeContainerProviderCapability();
         event.registerBlockEntity(rsNodeCap, CMP_BE.get(), (be, side) -> be.getContainerProvider());
@@ -88,6 +113,16 @@ public class ModBlockEntities {
         event.registerBlockEntity(rsNodeCap, POWER_MONITOR_BE.get(), (be, side) -> be.getContainerProvider());
         event.registerBlockEntity(rsNodeCap, ADVANCED_AUTOCRAFTER_BE.get(), (be, side) -> be.getContainerProvider());
         event.registerBlockEntity(rsNodeCap, QUANTUM_BRIDGE_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, STORAGE_BLOCK_128K_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, STORAGE_BLOCK_256K_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, STORAGE_BLOCK_512K_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, STORAGE_BLOCK_1M_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, FLUID_STORAGE_BLOCK_8192B_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, FLUID_STORAGE_BLOCK_16384B_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, FLUID_STORAGE_BLOCK_32768B_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, FLUID_STORAGE_BLOCK_65536B_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, HIGH_SPEED_IMPORTER_BE.get(), (be, side) -> be.getContainerProvider());
+        event.registerBlockEntity(rsNodeCap, HIGH_SPEED_EXPORTER_BE.get(), (be, side) -> be.getContainerProvider());
 
         event.registerBlockEntity(Capabilities.Energy.BLOCK, CMP_BE.get(), (be, side) -> be.getEnergyStorage());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, WATER_IONIZER_BE.get(), (be, side) -> be.getEnergyStorage());

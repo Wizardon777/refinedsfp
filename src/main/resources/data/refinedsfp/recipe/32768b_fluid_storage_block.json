@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EPE",
+    "EME",
+    "ERE"
+  ],
+  "key": {
+    "E": "refinedstorage:quartz_enriched_iron",
+    "M": "refinedstorage:machine_casing",
+    "P": "refinedsfp:32768b_fluid_storage_part",
+    "R": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "refinedsfp:32768b_fluid_storage_block",
+    "count": 1
+  }
+}

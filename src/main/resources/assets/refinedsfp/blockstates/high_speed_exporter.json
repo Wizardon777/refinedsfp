@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "type": "refinedstorage:cable_part",
+      "color": "gray",
+      "part_model": "refinedsfp:block/high_speed_exporter"
+    }
+  }
+}

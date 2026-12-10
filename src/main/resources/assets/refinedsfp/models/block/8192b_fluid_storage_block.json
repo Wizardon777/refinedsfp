@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "refinedsfp:block/8192b_fluid_storage_block"
+  }
+}

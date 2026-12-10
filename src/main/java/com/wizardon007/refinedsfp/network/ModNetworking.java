@@ -16,6 +16,7 @@ public final class ModNetworking {
             registrar.playToClient(PowerMonitorSyncPacket.TYPE, PowerMonitorSyncPacket.STREAM_CODEC, PowerMonitorSyncPacket::handle);
             registrar.playToServer(MainframeExportPacket.TYPE, MainframeExportPacket.STREAM_CODEC, MainframeExportPacket::handle);
             registrar.playToClient(MainframeAvailabilityPacket.TYPE, MainframeAvailabilityPacket.STREAM_CODEC, MainframeAvailabilityPacket::handle);
+            registrar.playToClient(MainframeCraftablesSyncPacket.TYPE, MainframeCraftablesSyncPacket.STREAM_CODEC, MainframeCraftablesSyncPacket::handle);
         });
     }
 }
