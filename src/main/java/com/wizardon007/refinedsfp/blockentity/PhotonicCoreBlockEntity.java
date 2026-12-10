@@ -20,7 +20,8 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.world.Container;
 import com.refinedmods.refinedstorage.common.api.support.network.NetworkNodeContainerProvider;
 import com.refinedmods.refinedstorage.common.support.PlayerAwareBlockEntity;
-import java.util.UUID;
+import java.util.*;
+import com.refinedmods.refinedstorage.api.network.Network;
 import com.wizardon007.refinedsfp.menu.MainframeMenu;
 import com.wizardon007.refinedsfp.registry.ModBlockEntities;
 import com.wizardon007.refinedsfp.block.MainframePartBlock;
@@ -48,12 +49,21 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 
 public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider, StepBehavior, PatternProviderExternalPatternSink, PatternProviderListener, PlayerAwareBlockEntity, Autocrafter {
+    public static final Set<PhotonicCoreBlockEntity> ACTIVE_CONTROLLERS = Collections.newSetFromMap(new WeakHashMap<>());
     private @Nullable UUID placedBy;
     public static final int SLOTS_PER_CORE = 81;
+    public static final int THREADS_PER_COPROCESSOR = 4;
     public static final int MAX_CORES = 343; // 7x7x7 interior max
     public static final int MAX_SLOTS = SLOTS_PER_CORE * MAX_CORES;
 
-    private final PatternProviderNetworkNode patternNode = new PatternProviderNetworkNode(0L, MAX_SLOTS);
+    private final PatternProviderNetworkNode patternNode = new PatternProviderNetworkNode(0L, MAX_SLOTS) {
+        @Override
+        public long getEnergyUsage() {
+            if (!formed || !isController) return 0L;
+            long totalPerTick = coreCount * 8L + coProcessorCount * 2L;
+            return Math.max(1L, totalPerTick / Math.max(1, activePasses));
+        }
+    };
     private final NetworkNodeContainerProvider containerProvider = RefinedStorageApi.INSTANCE.createNetworkNodeContainerProvider();
     private final InWorldNetworkNodeContainer mainContainer;
     private final NonNullList<ItemStack> patterns = NonNullList.withSize(MAX_SLOTS, ItemStack.EMPTY);
@@ -61,10 +71,12 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
     private boolean formed = false;
     private boolean isController = false;
     private int coreCount = 0;
+    private int coProcessorCount = 0;
     private @Nullable BlockPos controllerPos = null;
     private @Nullable BlockPos minPos = null;
     private @Nullable BlockPos maxPos = null;
     private int validateTimer = 0;
+    private int activePasses = 1;
     private boolean needsConnectionSync = false;
 
     private class MainframeNodeContainer implements InWorldNetworkNodeContainer, Autocrafter {
@@ -125,7 +137,9 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
                 RefinedStorageApi.INSTANCE.updateNetworkNodeContainer(be.mainContainer, level);
             }
             be.patternNode.setActive(net != null);
-            be.patternNode.doWork();
+            int passes = Math.min(be.getParallelThreads(), Math.max(1, be.patternNode.getTasks().size()));
+            be.activePasses = passes;
+            for (int t = 0; t < passes; t++) be.patternNode.doWork();
         }
     }
 
@@ -160,9 +174,11 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
         if (!res.valid()) {
             if (formed || isController) {
                 BlockPos oldMin = minPos, oldMax = maxPos;
+                ACTIVE_CONTROLLERS.remove(this);
                 formed = false;
                 isController = false;
                 coreCount = 0;
+                coProcessorCount = 0;
                 controllerPos = null;
                 minPos = null;
                 maxPos = null;
@@ -176,10 +192,13 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
         }
         boolean nowController = res.controllerPos().equals(worldPosition);
         int newCores = res.cores().size();
-        boolean changed = (!formed || isController != nowController || coreCount != newCores || !res.controllerPos().equals(controllerPos));
+        int newCoProcs = res.coProcessors().size();
+        boolean changed = (!formed || isController != nowController || coreCount != newCores || coProcessorCount != newCoProcs || !res.controllerPos().equals(controllerPos));
         formed = true;
         isController = nowController;
+        if (nowController) ACTIVE_CONTROLLERS.add(this); else ACTIVE_CONTROLLERS.remove(this);
         coreCount = newCores;
+        coProcessorCount = newCoProcs;
         controllerPos = res.controllerPos();
         minPos = res.min();
         maxPos = res.max();
@@ -188,11 +207,7 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
             syncPatternsToNode();
             if (isController) {
                 needsConnectionSync = true;
-                RefinedStorageApi.INSTANCE.initializeNetworkNodeContainer(mainContainer, level, () -> {
-                    if (this.level != null && !this.level.isClientSide()) {
-                        RefinedStorageApi.INSTANCE.updateNetworkNodeContainer(mainContainer, this.level);
-                    }
-                });
+                RefinedStorageApi.INSTANCE.initializeNetworkNodeContainer(mainContainer, level, () -> {});
                 if (minPos != null && maxPos != null) {
                     for (int y = minPos.getY(); y <= maxPos.getY(); y++) {
                         for (int z = minPos.getZ(); z <= maxPos.getZ(); z++) {
@@ -230,6 +245,8 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
     public boolean isFormed() { return formed; }
     public boolean isController() { return isController; }
     public int getCoreCount() { return coreCount; }
+    public int getCoProcessorCount() { return coProcessorCount; }
+    public int getParallelThreads() { return 1 + coProcessorCount * THREADS_PER_COPROCESSOR; }
     public int getActiveSlotCount() { return (formed && isController) ? Math.min(MAX_SLOTS, coreCount * SLOTS_PER_CORE) : 0; }
     public int countUsedSlots() {
         int used = 0, limit = getActiveSlotCount();
@@ -266,14 +283,27 @@ public class PhotonicCoreBlockEntity extends BlockEntity implements MenuProvider
         Containers.dropContents(lvl, pos, drop);
     }
 
+    public boolean tryInsertPattern(ItemStack stack) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof PatternProviderItem)) return false;
+        for (int i = 0; i != getActiveSlotCount(); i++) {
+            if (patterns.get(i).isEmpty()) { patterns.set(i, stack.copyWithCount(1)); onPatternChanged(i); setChanged(); return true; }
+        }
+        return false;
+    }
+    @Nullable public static PhotonicCoreBlockEntity findOnNetwork(Level level, @Nullable Network net) {
+        if (level == null || net == null) return null;
+        for (PhotonicCoreBlockEntity c : ACTIVE_CONTROLLERS)
+            if (!c.isRemoved() && c.level == level && c.formed && c.isController && c.patternNode.getNetwork() == net && c.countUsedSlots() != c.getActiveSlotCount()) return c;
+        return null;
+    }
     @Override
-    public void setRemoved() {
+    public void setRemoved() { ACTIVE_CONTROLLERS.remove(this);
         if (level != null && !level.isClientSide()) RefinedStorageApi.INSTANCE.removeNetworkNodeContainer(mainContainer, level);
         super.setRemoved();
     }
 
     @Override public boolean canStep(Pattern pattern) { return true; }
-    @Override public int getSteps(Pattern pattern) { return 32; }
+    @Override public int getSteps(Pattern pattern) { return 8 * getParallelThreads(); }
     @Override public ExternalPatternSink.Result insertAll(Collection<ResourceAmount> resources, Action action) { return ExternalPatternSink.Result.SKIPPED; }
     @Override public void receivedExternalIteration() {}
     @Override public void setPlacedBy(UUID playerId) { this.placedBy = playerId; setChanged(); }

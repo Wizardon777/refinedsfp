@@ -13,6 +13,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -24,6 +25,21 @@ import java.util.List;
 
 @JeiPlugin
 public class RefinedSFPJeiPlugin implements IModPlugin {
+
+    private static int guiInt(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s, String name) {
+        try {
+            var f = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class.getDeclaredField(name);
+            f.setAccessible(true);
+            return f.getInt(s);
+        } catch (ReflectiveOperationException e) {
+            return 0;
+        }
+    }
+    private static int leftPos(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "leftPos"); }
+    private static int topPos(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "topPos"); }
+    private static int imageWidth(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "imageWidth"); }
+    private static int imageHeight(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> s) { return guiInt(s, "imageHeight"); }
+
 
     public static final IRecipeType<MachineJeiRecipe> ENRICHMENT_TYPE =
         IRecipeType.create(RefinedSemiconductorFabricationPlant.MODID, "enrichment", MachineJeiRecipe.class);
@@ -57,6 +73,33 @@ public class RefinedSFPJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(MainframeMultiblockCategory.MAINFRAME_TYPE, List.of(new MainframeMultiblockCategory.MainframeGuide()));
+
+        // JEI Information Tabs for Quantum Networking
+        registration.addIngredientInfo(
+            new ItemStack(ModBlocks.QUANTUM_NETWORK_BRIDGE.get()),
+            VanillaTypes.ITEM_STACK,
+            Component.literal("Quantum Network Bridge"),
+            Component.literal("Merges separate Refined Storage networks across any distance and dimension (Overworld, Nether, End, and modded dimensions) into one unified network."),
+            Component.literal("Setup: Connect a bridge to your main RS network and another to your remote outpost, then Right-Click both with an attuned Quantum Entanglement Card."),
+            Component.literal("Controls: Right-Click with an empty hand to view frequency, linked node count, and FE/t draw. Shift + Right-Click with an empty hand to clear its frequency."),
+            Component.literal("Energy: 16 FE/t base + 32 FE/t per linked bridge + 128 FE/t when bridging across dimensions. Keep bridge chunks loaded for uninterrupted access.")
+        );
+        registration.addIngredientInfo(
+            new ItemStack(ModItems.QUANTUM_ENTANGLEMENT_CARD.get()),
+            VanillaTypes.ITEM_STACK,
+            Component.literal("Quantum Entanglement Card"),
+            Component.literal("Stores a unique Quantum Frequency used to entangle two or more Quantum Network Bridges."),
+            Component.literal("1. Shift + Right-Click in the air to generate a new frequency."),
+            Component.literal("2. Right-Click any Quantum Network Bridge to tune it to the card's frequency."),
+            Component.literal("3. Right-Click an already-tuned bridge with an unattuned card to copy its frequency.")
+        );
+        registration.addIngredientInfo(
+            new ItemStack(ModItems.QUANTUM_RANGE_UPGRADE.get()),
+            VanillaTypes.ITEM_STACK,
+            Component.literal("Quantum Range Upgrade"),
+            Component.literal("Install inside a Refined Storage Wireless Transmitter (+64 FE/t) to grant infinite wireless range and full cross-dimension Wireless Grid access."),
+            Component.literal("Note: Ensure the chunk containing your Wireless Transmitter and Controller remains loaded when traveling to other dimensions.")
+        );
 
         // 1. Enrichment Chamber Recipes
         registration.addRecipes(ENRICHMENT_TYPE, List.of(
@@ -187,8 +230,8 @@ public class RefinedSFPJeiPlugin implements IModPlugin {
                 java.util.List<Target<I>> targets = new java.util.ArrayList<>();
                 for (int i = 0; i != com.wizardon007.refinedsfp.blockentity.StockKeeperBlockEntity.SLOT_COUNT; i++) {
                     final int idx = i;
-                    int sx = screen.getGuiLeft() + 8 + (i % 2) * 78;
-                    int sy = screen.getGuiTop() + 18 + (i / 2) * 18;
+                    int sx = leftPos(screen) + 8 + (i % 2) * 78;
+                    int sy = topPos(screen) + 18 + (i / 2) * 18;
                     targets.add(new Target<I>() {
                         @Override public net.minecraft.client.renderer.Rect2i getArea() { return new net.minecraft.client.renderer.Rect2i(sx, sy, 76, 17); }
                         @Override public void accept(I ing) {
@@ -226,6 +269,7 @@ public class RefinedSFPJeiPlugin implements IModPlugin {
         registration.addCraftingStation(GATE_FORMER_TYPE, new ItemStack(ModBlocks.GATE_AND_JUNCTION_FORMER.get()));
         registration.addCraftingStation(PACKAGER_TYPE, new ItemStack(ModBlocks.METALLIZATION_PACKAGER.get()));
         registration.addCraftingStation(MainframeMultiblockCategory.MAINFRAME_TYPE, new ItemStack(ModBlocks.PHOTONIC_CORE.get()));
+        registration.addCraftingStation(MainframeMultiblockCategory.MAINFRAME_TYPE, new ItemStack(ModBlocks.NEURAL_CO_PROCESSOR.get()));
     }
 
     private static ItemStack rsStack(String path, int count) {

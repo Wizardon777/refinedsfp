@@ -25,11 +25,11 @@ public class MainframeMenu extends AbstractContainerMenu {
     private int scrollRow = 0;
 
     public MainframeMenu(int id, Inventory inv, FriendlyByteBuf buf) {
-        this(id, inv, getController(inv, buf.readBlockPos()), new SimpleContainerData(3));
+        this(id, inv, getController(inv, buf.readBlockPos()), new SimpleContainerData(4));
     }
 
     public MainframeMenu(int id, Inventory inv, PhotonicCoreBlockEntity controller) {
-        this(id, inv, controller, new SimpleContainerData(3));
+        this(id, inv, controller, new SimpleContainerData(4));
     }
 
     private MainframeMenu(int id, Inventory inv, @Nullable PhotonicCoreBlockEntity controller, ContainerData data) {
@@ -39,6 +39,7 @@ public class MainframeMenu extends AbstractContainerMenu {
         if (controller != null) {
             this.data.set(0, controller.getCoreCount());
             this.data.set(2, controller.countUsedSlots());
+            this.data.set(3, controller.getCoProcessorCount());
         }
         this.addDataSlots(this.data);
 
@@ -108,6 +109,8 @@ public class MainframeMenu extends AbstractContainerMenu {
         return null;
     }
 
+    public int getCoProcessorCount() { return (controller != null && controller.getLevel() != null && !controller.getLevel().isClientSide()) ? controller.getCoProcessorCount() : data.get(3); }
+    public int getParallelThreads() { return 1 + getCoProcessorCount() * PhotonicCoreBlockEntity.THREADS_PER_COPROCESSOR; }
     public int getCoreCount() {
         return (controller != null && controller.getLevel() != null && !controller.getLevel().isClientSide()) ? controller.getCoreCount() : data.get(0);
     }

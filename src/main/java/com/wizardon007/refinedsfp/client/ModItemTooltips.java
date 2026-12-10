@@ -4,7 +4,9 @@ import com.mojang.datafixers.util.Either;
 import com.refinedmods.refinedstorage.common.api.support.HelpTooltipComponent;
 import com.wizardon007.refinedsfp.RefinedSemiconductorFabricationPlant;
 import com.wizardon007.refinedsfp.registry.ModBlocks;
+import com.wizardon007.refinedsfp.registry.ModDataComponents;
 import com.wizardon007.refinedsfp.registry.ModItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
@@ -40,12 +42,20 @@ public class ModItemTooltips {
             Component.literal("High-speed autocrafter with 9 base pattern slots (expandable up to 45 with AI Processors), 2x-5x speed, per-ingredient input side routing, and Import Mode."));
 
         // AI Mainframe Multiblock
+        map.put(ModBlocks.NEURAL_CO_PROCESSOR.get().asItem(),
+            Component.literal("Parallel processing module placed inside an AI Mainframe multiblock (3x3x3 to 9x9x9). Adds +4 parallel crafting threads and boosts step throughput per co-processor."));
         map.put(ModBlocks.PHOTONIC_CORE.get().asItem(),
             Component.literal("Core processing module placed inside an AI Mainframe multiblock (3x3x3 to 9x9x9). Adds +81 autocrafting pattern slots per core and executes jobs at 32 items/tick."));
         map.put(ModBlocks.MAINFRAME_CASING.get().asItem(),
             Component.literal("Structural frame and wall block for an AI Mainframe multiblock (3x3x3 to 9x9x9). Required on all outer edges and corners; connect any RS cable to an outer face."));
         map.put(ModBlocks.QUARTZ_ENRICHED_GLASS.get().asItem(),
             Component.literal("Reinforced optical glass usable on the outer faces of an AI Mainframe multiblock (3x3x3 to 9x9x9)."));
+
+        // Quantum Network Bridge
+        map.put(ModBlocks.QUANTUM_NETWORK_BRIDGE.get().asItem(),
+            Component.literal("Links Refined Storage networks across any distance and dimension when tuned to the same Quantum Frequency (16 FE/t base + 32 FE/t per link, +128 FE/t cross-dimension)."));
+        map.put(ModItems.QUANTUM_ENTANGLEMENT_CARD.get(),
+            Component.literal("Shift + Right-Click in air to generate a unique Quantum Frequency, then Right-Click Quantum Network Bridges to link them together."));
 
         // Stock Keeper
         map.put(ModBlocks.STOCK_KEEPER.get().asItem(),
@@ -80,6 +90,14 @@ public class ModItemTooltips {
         Component help = getTooltips().get(event.getItemStack().getItem());
         if (help != null) {
             event.getTooltipElements().add(Either.right(new HelpTooltipComponent(help)));
+        }
+        if (event.getItemStack().getItem() == ModItems.QUANTUM_ENTANGLEMENT_CARD.get()) {
+            String freq = event.getItemStack().get(ModDataComponents.QUANTUM_FREQUENCY.get());
+            if (freq != null && !freq.isEmpty()) {
+                event.getTooltipElements().add(Either.left(Component.literal("Frequency: " + freq).withStyle(ChatFormatting.LIGHT_PURPLE)));
+            } else {
+                event.getTooltipElements().add(Either.left(Component.literal("Unbound.").withStyle(ChatFormatting.RED)));
+            }
         }
     }
 }

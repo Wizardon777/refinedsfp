@@ -5,6 +5,7 @@ import com.wizardon007.refinedsfp.client.screen.MachineScreen;
 import com.wizardon007.refinedsfp.client.screen.MainframeScreen;
 import com.wizardon007.refinedsfp.client.PatternGridSideOverlay;
 import com.wizardon007.refinedsfp.client.screen.AdvancedAutocrafterScreen;
+import com.wizardon007.refinedsfp.client.screen.NetworkPowerMonitorScreen;
 import com.wizardon007.refinedsfp.client.screen.StockKeeperScreen;
 import com.wizardon007.refinedsfp.registry.ModFluids;
 import com.wizardon007.refinedsfp.registry.ModMenus;
@@ -51,6 +52,7 @@ public class ClientModEvents {
         event.register(ModMenus.MACHINE_MENU.get(), MachineScreen::new);
         event.register(ModMenus.MAINFRAME_MENU.get(), MainframeScreen::new);
         event.register(ModMenus.STOCK_KEEPER_MENU.get(), StockKeeperScreen::new);
+        event.register(ModMenus.POWER_MONITOR_MENU.get(), NetworkPowerMonitorScreen::new);
         event.register(ModMenus.ADVANCED_AUTOCRAFTER_MENU.get(), AdvancedAutocrafterScreen::new);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(PatternGridSideOverlay.class);
     }

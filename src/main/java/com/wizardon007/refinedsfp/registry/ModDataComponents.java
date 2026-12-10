@@ -21,6 +21,10 @@ public class ModDataComponents {
             .persistent(Codec.unboundedMap(Codec.STRING, Codec.INT))
             .networkSynchronized(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> QUANTUM_FREQUENCY =
+        DATA_COMPONENTS.registerComponentType("quantum_frequency", builder -> builder
+            .persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
     public static void register(IEventBus bus) {
         DATA_COMPONENTS.register(bus);
     }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "refinedsfp:item/quantum_entanglement_card/active"
+  }
+}

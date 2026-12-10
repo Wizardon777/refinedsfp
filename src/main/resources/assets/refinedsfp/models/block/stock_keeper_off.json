@@ -1,9 +1,12 @@
 {
-  "parent": "minecraft:block/orientable_with_bottom",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "top": "refinedsfp:block/machine_top",
-    "bottom": "refinedsfp:block/machine_bottom",
-    "front": "refinedsfp:block/stock_keeper_front_off",
-    "side": "refinedsfp:block/machine_left"
+    "particle": "refinedstorage:block/grid/right",
+    "north": "refinedsfp:block/stock_keeper_front_off",
+    "south": "refinedstorage:block/grid/back",
+    "east": "refinedstorage:block/grid/right",
+    "west": "refinedstorage:block/grid/left",
+    "up": "refinedstorage:block/grid/top",
+    "down": "refinedstorage:block/bottom"
   }
 }

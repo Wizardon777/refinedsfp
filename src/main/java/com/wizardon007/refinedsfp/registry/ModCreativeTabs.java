@@ -20,10 +20,13 @@ public class ModCreativeTabs {
             .displayItems((_, output) -> {
                 output.accept(ModBlocks.ENRICHMENT_CHAMBER.get());
                     output.accept(ModBlocks.PHOTONIC_CORE.get());
+                    output.accept(ModBlocks.NEURAL_CO_PROCESSOR.get());
                     output.accept(ModBlocks.MAINFRAME_CASING.get());
                     output.accept(ModBlocks.QUARTZ_ENRICHED_GLASS.get());
                     output.accept(ModBlocks.STOCK_KEEPER.get());
+                output.accept(ModBlocks.NETWORK_POWER_MONITOR.get());
                     output.accept(ModBlocks.ADVANCED_AUTOCRAFTER.get());
+                    output.accept(ModBlocks.QUANTUM_NETWORK_BRIDGE.get());
                 output.accept(ModBlocks.WATER_IONIZER.get());
                 output.accept(ModBlocks.CHEMICAL_MECHANICAL_POLISHER.get());
                 output.accept(ModBlocks.GATE_AND_JUNCTION_FORMER.get());
@@ -38,6 +41,8 @@ public class ModCreativeTabs {
                 output.accept(ModItems.PROCESSOR_DIE.get());
                     output.accept(ModItems.AI_PROCESSOR.get());
                 output.accept(ModItems.IONIZED_WATER_BUCKET.get());
+                output.accept(ModItems.QUANTUM_ENTANGLEMENT_CARD.get());
+                output.accept(ModItems.QUANTUM_RANGE_UPGRADE.get());
             })
             .build());
 

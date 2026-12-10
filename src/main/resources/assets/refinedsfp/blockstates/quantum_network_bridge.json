@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "linked=false": {
+      "model": "refinedsfp:block/quantum_network_bridge"
+    },
+    "linked=true": {
+      "model": "refinedsfp:block/quantum_network_bridge_linked"
+    }
+  }
+}

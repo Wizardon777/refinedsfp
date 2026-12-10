@@ -5,6 +5,8 @@ import com.wizardon007.refinedsfp.block.MachineBlock;
 import com.wizardon007.refinedsfp.block.MainframePartBlock;
 import com.wizardon007.refinedsfp.block.PhotonicCoreBlock;
 import com.wizardon007.refinedsfp.block.AdvancedAutocrafterBlock;
+import com.wizardon007.refinedsfp.block.QuantumNetworkBridgeBlock;
+import com.wizardon007.refinedsfp.block.NetworkPowerMonitorBlock;
 import com.wizardon007.refinedsfp.block.StockKeeperBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -26,6 +28,8 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> PHOTONIC_CORE = registerPart("photonic_core",
         props -> new PhotonicCoreBlock(props.strength(4.0F).sound(SoundType.METAL).lightLevel(s -> 11).requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> NEURAL_CO_PROCESSOR = registerPart("neural_co_processor",
+        props -> new MainframePartBlock(props.strength(4.0F).sound(SoundType.METAL).lightLevel(s -> 9).requiresCorrectToolForDrops()));
     public static final DeferredBlock<Block> MAINFRAME_CASING = registerPart("mainframe_casing",
         props -> new MainframePartBlock(props.strength(4.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
     public static final DeferredBlock<Block> ADVANCED_AUTOCRAFTER = registerPart("advanced_autocrafter",
@@ -34,6 +38,12 @@ public class ModBlocks {
         props -> new StockKeeperBlock(props.strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
     public static final DeferredBlock<Block> QUARTZ_ENRICHED_GLASS = registerPart("quartz_enriched_glass",
         props -> new MainframePartBlock(props.strength(1.5F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, g, p) -> false).isSuffocating((s, g, p) -> false)));
+
+    public static final DeferredBlock<Block> QUANTUM_NETWORK_BRIDGE = registerPart("quantum_network_bridge",
+        props -> new QuantumNetworkBridgeBlock(props.strength(4.5F).sound(SoundType.METAL).lightLevel(s -> s.getValue(QuantumNetworkBridgeBlock.LINKED) ? 12 : 4).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> NETWORK_POWER_MONITOR = registerPart("network_power_monitor",
+        props -> new NetworkPowerMonitorBlock(props.strength(3.5F).sound(SoundType.METAL).lightLevel(s -> s.getValue(NetworkPowerMonitorBlock.ACTIVE) ? 7 : 0).requiresCorrectToolForDrops()));
 
     private static DeferredBlock<Block> registerPart(String name, java.util.function.Function<net.minecraft.world.level.block.state.BlockBehaviour.Properties, Block> factory) {
         DeferredBlock<Block> block = BLOCKS.registerBlock(name, factory);

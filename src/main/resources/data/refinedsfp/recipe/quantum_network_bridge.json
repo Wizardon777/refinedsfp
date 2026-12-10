@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CPC",
+    "TNR",
+    "CPC"
+  ],
+  "key": {
+    "C": "refinedsfp:mainframe_casing",
+    "P": "refinedsfp:ai_processor",
+    "T": "refinedstorage:network_transmitter",
+    "R": "refinedstorage:network_receiver",
+    "N": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "refinedsfp:quantum_network_bridge",
+    "count": 2
+  }
+}

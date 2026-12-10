@@ -37,18 +37,20 @@ public class MainframeMultiblockCategory implements IRecipeCategory<MainframeMul
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MainframeGuide recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 6, 8)
-            .addItemStack(new ItemStack(ModBlocks.PHOTONIC_CORE.get()));
+            .add(new ItemStack(ModBlocks.PHOTONIC_CORE.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 6, 29)
-            .addItemStack(new ItemStack(ModBlocks.MAINFRAME_CASING.get()));
+            .add(new ItemStack(ModBlocks.MAINFRAME_CASING.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 6, 50)
-            .addItemStack(new ItemStack(ModBlocks.QUARTZ_ENRICHED_GLASS.get()));
+            .add(new ItemStack(ModBlocks.QUARTZ_ENRICHED_GLASS.get()));
+        builder.addSlot(RecipeIngredientRole.INPUT, 6, 71)
+            .add(new ItemStack(ModBlocks.NEURAL_CO_PROCESSOR.get()));
     }
 
     @Override
     public void draw(MainframeGuide recipe, IRecipeSlotsView slotsView, GuiGraphicsExtractor gfx, double mouseX, double mouseY) {
         var font = Minecraft.getInstance().font;
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 4; i++) {
             int sy = 7 + i * 21;
             gfx.fill(5, sy, 23, sy + 18, 0xFF8B8B8B);
             gfx.fill(5, sy, 22, sy + 1, 0xFF373737);
@@ -58,7 +60,7 @@ public class MainframeMultiblockCategory implements IRecipeCategory<MainframeMul
         }
 
         // Top 3D 3x3x3 Multiblock viewport
-        int vx = 27, vy = 5, vw = 132, vh = 68;
+        int vx = 27, vy = 5, vw = 132, vh = 84;
         gfx.fill(vx, vy, vx + vw, vy + vh, 0xFF1A2026);
         gfx.fill(vx, vy, vx + vw, vy + 1, 0xFF4A5560);
         gfx.fill(vx, vy + vh - 1, vx + vw, vy + vh, 0xFF4A5560);
@@ -71,7 +73,7 @@ public class MainframeMultiblockCategory implements IRecipeCategory<MainframeMul
 
         // Render full 3x3x3 isometric cube back-to-front (x=0..2, z=0..2, y=0..2)
         int originX = vx + vw / 2 - 8;
-        int originY = vy + 31;
+        int originY = vy + 39;
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 3; x++) {
                 for (int z = 0; z < 3; z++) {
@@ -97,7 +99,7 @@ public class MainframeMultiblockCategory implements IRecipeCategory<MainframeMul
         }
 
         // Bottom recessed description card containing all build & usage info
-        int bx = 4, by = 77, bw = 156, bh = 85;
+        int bx = 4, by = 92, bw = 156, bh = 71;
         gfx.fill(bx, by, bx + bw, by + bh, 0xFFB8B8B8);
         gfx.fill(bx, by, bx + bw - 1, by + 1, 0xFF555555);
         gfx.fill(bx, by, bx + 1, by + bh - 1, 0xFF555555);
@@ -105,10 +107,10 @@ public class MainframeMultiblockCategory implements IRecipeCategory<MainframeMul
         gfx.fill(bx + bw - 1, by + 1, bx + bw, by + bh, 0xFFFFFFFF);
 
         String[] lines = {
-            "Hollow Cuboid: 3x3x3 to 9x9x9",
-            "Frame: Mainframe Casing | Walls: Casing or Glass",
-            "Inside: Photonic Cores or Air (+27 slots/Core)",
-            "Connect RS cable to any outer face."
+            "Size: 3x3x3 to 9x9x9 Cuboid",
+            "Frame: Casing | Walls: Glass/Casing",
+            "Core: +81 slots | Co-Proc: +4x Speed",
+            "Connect RS cable to any face"
         };
         int ty = by + 5;
         for (int i = 0; i < lines.length; i++) {
@@ -117,7 +119,7 @@ public class MainframeMultiblockCategory implements IRecipeCategory<MainframeMul
                 gfx.text(font, seq, bx + 5, ty, col, false);
                 ty += 9;
             }
-            ty += 2;
+            ty += 1;
         }
     }
 }

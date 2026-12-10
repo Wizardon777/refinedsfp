@@ -16,6 +16,7 @@
   "fluid.refinedsfp.ionized_water": "Ionized Water",
   "item.refinedsfp.ai_processor": "AI Processor",
   "block.refinedsfp.photonic_core": "Photonic Core",
+  "block.refinedsfp.neural_co_processor": "Neural Co-Processor",
   "block.refinedsfp.mainframe_casing": "Mainframe Casing",
   "block.refinedsfp.quartz_enriched_glass": "Quartz Enriched Glass",
   "container.refinedsfp.ai_mainframe": "AI Mainframe",
@@ -26,5 +27,9 @@
   "config.jade.plugin_refinedsfp.stock_keeper_info": "Stock Keeper Network & Slot Diagnostics",
   "block.refinedsfp.advanced_autocrafter": "Advanced Autocrafter",
   "container.refinedsfp.advanced_autocrafter": "Advanced Autocrafter",
-  "config.jade.plugin_refinedsfp.advanced_autocrafter_info": "Advanced Autocrafter Slots, Speed & I/O"
+  "config.jade.plugin_refinedsfp.advanced_autocrafter_info": "Advanced Autocrafter Slots, Speed & I/O",
+  "block.refinedsfp.quantum_network_bridge": "Quantum Network Bridge",
+  "item.refinedsfp.quantum_entanglement_card": "Quantum Entanglement Card",
+  "item.refinedsfp.quantum_range_upgrade": "Quantum Range Upgrade",
+  "block.refinedsfp.network_power_monitor": "Network Power Monitor"
 }

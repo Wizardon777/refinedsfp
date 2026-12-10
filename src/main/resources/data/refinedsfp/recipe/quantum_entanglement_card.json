@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP",
+    "ANA",
+    "PGP"
+  ],
+  "key": {
+    "P": "refinedsfp:ai_processor",
+    "G": "minecraft:gold_ingot",
+    "A": "minecraft:amethyst_shard",
+    "N": "refinedstorage:network_card"
+  },
+  "result": {
+    "id": "refinedsfp:quantum_entanglement_card",
+    "count": 1
+  }
+}

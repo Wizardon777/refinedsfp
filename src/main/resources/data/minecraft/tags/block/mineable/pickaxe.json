@@ -7,6 +7,7 @@
     "refinedsfp:metallization_packager",
     "refinedsfp:enrichment_chamber",
     "refinedsfp:photonic_core",
+    "refinedsfp:neural_co_processor",
     "refinedsfp:mainframe_casing",
     "refinedsfp:quartz_enriched_glass",
     "refinedsfp:stock_keeper"

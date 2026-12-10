@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "GCG",
+    "IPI"
+  ],
+  "key": {
+    "I": "refinedstorage:quartz_enriched_iron",
+    "R": "minecraft:redstone",
+    "G": "refinedsfp:quartz_enriched_glass",
+    "C": "refinedstorage:machine_casing",
+    "P": "refinedstorage:improved_processor"
+  },
+  "result": {
+    "id": "refinedsfp:network_power_monitor",
+    "count": 1
+  }
+}

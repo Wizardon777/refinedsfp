@@ -3,6 +3,8 @@ package com.wizardon007.refinedsfp.registry;
 import com.wizardon007.refinedsfp.RefinedSemiconductorFabricationPlant;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import com.wizardon007.refinedsfp.item.QuantumEntanglementCardItem;
+import com.wizardon007.refinedsfp.item.QuantumRangeUpgradeItem;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -28,6 +30,12 @@ public class ModItems {
         "ionized_water_bucket",
         props -> new BucketItem(ModFluids.IONIZED_WATER_SOURCE.get(), props.craftRemainder(Items.BUCKET).stacksTo(1))
     );
+
+    public static final DeferredItem<Item> QUANTUM_ENTANGLEMENT_CARD = ITEMS.registerItem(
+        "quantum_entanglement_card", props -> new QuantumEntanglementCardItem(props.stacksTo(1)));
+
+    public static final DeferredItem<QuantumRangeUpgradeItem> QUANTUM_RANGE_UPGRADE = ITEMS.registerItem(
+        "quantum_range_upgrade", QuantumRangeUpgradeItem::new);
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

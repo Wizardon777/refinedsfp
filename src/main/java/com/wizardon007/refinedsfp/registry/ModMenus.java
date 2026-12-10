@@ -4,6 +4,7 @@ import com.wizardon007.refinedsfp.RefinedSemiconductorFabricationPlant;
 import com.wizardon007.refinedsfp.menu.MachineMenu;
 import com.wizardon007.refinedsfp.menu.MainframeMenu;
 import com.wizardon007.refinedsfp.menu.AdvancedAutocrafterMenu;
+import com.wizardon007.refinedsfp.menu.NetworkPowerMonitorMenu;
 import com.wizardon007.refinedsfp.menu.StockKeeperMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -27,6 +28,9 @@ public class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<MainframeMenu>> MAINFRAME_MENU =
         MENUS.register("mainframe_menu", () -> IMenuTypeExtension.create(MainframeMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<NetworkPowerMonitorMenu>> POWER_MONITOR_MENU =
+        MENUS.register("network_power_monitor_menu", () -> IMenuTypeExtension.create(NetworkPowerMonitorMenu::new));
 
     public static void register(IEventBus eventBus) {
         MENUS.register(eventBus);

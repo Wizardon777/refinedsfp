@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"misc","pattern":["GAG","PMP","GAG"],"key":{"G":"refinedsfp:quartz_enriched_glass","A":"refinedsfp:ai_processor","P":"refinedstorage:advanced_processor","M":"refinedsfp:mainframe_casing"},"result":{"id":"refinedsfp:neural_co_processor","count":1}}
