@@ -51,3 +51,7 @@ Five FE-powered processing machines with configurable I/O sides, redstone contro
 ## Dependencies
 * **Required**: Refined Storage (3.2.1+)
 * **Recommended**: Just Enough Items (JEI), Jade
+
+## Downloads
+* **CurseForge**: [Refined Semiconductor Fabrication Plant on CurseForge](https://www.curseforge.com/minecraft/mc-mods/refined-semiconductor-fabrication-plant)
+* **GitHub Releases**: [Latest Releases & JARs](https://github.com/Wizardon777/refinedsfp/releases)
